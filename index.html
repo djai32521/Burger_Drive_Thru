@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>드라이브스루 버거 — 주문을 기억해서 쌓는 버거 게임</title>
+<meta name="description" content="차창 너머로 들은 주문을 기억해서 버거를 아래부터 척척 쌓아 건네는 무료 기억력 게임. 거꾸로 말하는 박쥐, 지직거리는 스피커, 비 오는 밤의 단체 버스까지. 설치와 API 키 없이 PC와 휴대폰에서 바로 할 수 있습니다.">
+<link rel="canonical" href="https://djai32521.github.io/Burger_Drive_Thru/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="드라이브스루 버거 — 방금 뭐라고 했더라?">
+<meta property="og:description" content="주문을 듣고, 기억해서, 척척 쌓아 건네세요. 틀리면 손님 표정이 바뀝니다. 설치 없이 바로 플레이.">
+<meta property="og:url" content="https://djai32521.github.io/Burger_Drive_Thru/">
+<meta property="og:image" content="https://djai32521.github.io/Burger_Drive_Thru/og.png">
+<meta name="theme-color" content="#0f5a49">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f5a49'/><path d='M16 46C16 24 34 18 50 18s34 6 34 28z' fill='%23f2b25e'/><path d='M13 50h74l-8 8-8-4-9 9-9-9-9 9-9-9-9 9-9-9z' fill='%2384cf4c'/><rect x='15' y='60' width='70' height='11' rx='5' fill='%238a4d2c'/><path d='M17 74h66c0 8-5 12-12 12H29c-7 0-12-4-12-12z' fill='%23e59a42'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage"><canvas id="cv" role="img" aria-label="drive-thru window"></canvas></div>
+<header class="top">
+  <button id="homeBtn" class="brand" data-i18n="appName">드라이브스루 버거</button>
+  <div class="tools"><span id="demoBadge" class="badge" hidden>DEMO</span><button id="soundBtn">🔊</button><input id="vol" type="range" min="0" max="100" aria-label="volume"><button id="setBtn" data-i18n="settings">설정</button><button id="langBtn" aria-label="language">EN</button><button id="keyBtn" data-i18n="apiKey">API 키</button></div>
+</header>
+<main id="menu">
+  <section class="hero"><div class="sign"><h1 data-i18n="heroT">드라이브스루<br>버거</h1><p data-i18n="heroD">방금 뭐라고 했더라? 차창 너머 주문을 기억해서 아래부터 척척 쌓아 건네세요.</p><button id="startBtn" class="primary big">영업 시작</button></div></section>
+  <div class="page">
+    <section><h2 data-i18n="listT"></h2><p data-i18n="listD"></p><div id="stages"></div></section>
+    <section class="three"><div><h2 data-i18n="dailyT"></h2><p data-i18n="dailyD"></p><p id="dailyS" class="hl"></p><button id="dailyBtn" class="primary" data-i18n="dailyGo"></button></div>
+      <div><h2 data-i18n="endT"></h2><p data-i18n="endD"></p><p id="endBest" class="hl"></p><button id="endBtn" class="primary" data-i18n="endGo"></button></div>
+      <div><h2 data-i18n="labT"></h2><p data-i18n="labD"></p><button id="labBtn" class="primary" data-i18n="labGo"></button></div></section>
+    <section class="ai"><h2 data-i18n="aiT"></h2><p data-i18n="aiD"></p><form id="aiForm" class="inl"><input id="aiIn" maxlength="120" autocomplete="off"><button class="primary" id="aiBtn"></button></form><small data-i18n="aiNote"></small><div id="aiOut"></div></section>
+    <section><h2 data-i18n="dexT"></h2><p><span data-i18n="dexD"></span> <b id="dexN"></b></p><div id="dex"></div></section>
+    <aside id="ad-slot" hidden></aside>
+    <footer><p data-i18n="safe"></p><p data-i18n="fict"></p><span data-i18n="foot"></span> <a href="https://github.com/djai32521/Burger_Drive_Thru" target="_blank" rel="noopener">GitHub</a></footer>
+  </div>
+</main>
+<section id="play" hidden>
+  <div id="bubble" hidden><div class="who"><b id="bName"></b> <span id="bHi"></span></div><p id="bNote" hidden></p><div id="bText"></div><i id="bBar"></i></div>
+  <canvas id="fog" hidden aria-hidden="true"></canvas>
+  <div id="shout" hidden></div>
+  <div id="react" hidden></div>
+  <div class="hud"><button id="backBtn" aria-label="home"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg></button><div class="ttl"><b id="hName"></b><span id="hRule"></span></div><span id="hInfo"></span><span id="hLine"></span></div>
+  <p id="coach"></p>
+  <div id="result" hidden></div>
+  <div id="tray"><div id="ings" role="toolbar"></div><div id="acts"><button id="popBtn"></button><button id="againBtn"></button><button id="serveBtn" class="primary"></button></div></div>
+  <p id="live" class="sr" aria-live="polite"></p>
+</section>
+<section id="ending" hidden><div class="et"><h2 data-i18n="enA"></h2><p data-i18n="enB"></p><button id="enBtn" class="primary" data-i18n="enGo"></button></div></section>
+<dialog id="setDlg"><form method="dialog"><h3 data-i18n="settings"></h3><div id="setRows"></div><p class="kh" data-i18n="keysHelp"></p><p class="kh" data-i18n="safe"></p><div class="row"><button class="primary" data-i18n="close"></button></div></form></dialog>
+<dialog id="keyDlg"><form method="dialog">
+  <h3 data-i18n="keyTitle"></h3><p data-i18n="keyHelp"></p>
+  <label>API Key<input id="keyIn" type="password" autocomplete="off"></label>
+  <label><span data-i18n="model"></span><select id="modelSel"><option value="gemini-4-neon" data-i18n="mNeon"></option><option value="gemini-4-carbon" data-i18n="mCarbon"></option><option value="gemini-helium" data-i18n="mHelium"></option><option value="custom" data-i18n="mCustom"></option></select></label>
+  <input id="modelIn" placeholder="gemini-…" hidden>
+  <div class="row"><button value="cancel" data-i18n="cancel"></button><button id="keySave" value="ok" class="primary" data-i18n="save"></button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<noscript>이 게임은 자바스크립트가 필요합니다. JavaScript is required.</noscript>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
